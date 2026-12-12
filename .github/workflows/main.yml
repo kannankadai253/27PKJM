@@ -226,8 +226,12 @@ jobs:
           winget source update
           winget install --id OBSProject.OBSStudio   --exact --source winget --accept-source-agreements --accept-package-agreements
           winget install --id Zoom.Zoom              -e      --source winget --accept-source-agreements --accept-package-agreements
-          winget install --id AutoHotkey.AutoHotkey  --exact --source winget --accept-source-agreements --accept-package-agreements
-
+          
+          $ahkUrl = "https://github.com/AutoHotkey/AutoHotkey/releases/download/v2.0.34/AutoHotkey_2.0.34_setup.exe"
+          $ahkInstaller = "$env:TEMP\AutoHotkey_setup.exe"
+          Invoke-WebRequest -Uri $ahkUrl -OutFile $ahkInstaller -UseBasicParsing -ErrorAction Stop
+          Start-Process -FilePath $ahkInstaller -ArgumentList "/silent" -Wait -NoNewWindow
+          
           python -m pip install --upgrade pip
           pip install requests requests-toolbelt Pillow tqdm
 
